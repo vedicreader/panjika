@@ -23,12 +23,11 @@ panjika = "panjika.cli:main"
 Repository = "https://github.com/vedicreader/panjika"
 Documentation = "https://vedicreader.github.io/panjika"
 
-[project.entry-points.nbdev]
-panjika = "panjika._modidx:d"
-
 [project.entry-points.pyskills]
 panjika = "panjika.skill"
 
+[project.entry-points.fastship]
+panjika = "panjika._modidx:d"
 [tool.setuptools.dynamic]
 version = {attr = "panjika.__version__"}
 
@@ -38,9 +37,16 @@ include = ["panjika"]
 [tool.setuptools.package-data]
 panjika = ["SKILL.md"]
 
-[tool.nbdev]
-doc_host = "https://vedicreader.github.io"
-doc_baseurl = "/panjika"
-
+[tool.fastship]
+ship-path = "nbs"
+doc-host = "https://vedicreader.github.io"
+doc-baseurl = "/panjika"
+math = "dollars"
+title = "panjika"
+site-url = "https://vedicreader.github.io/panjika"
+description = "the register of deeds: an append-only ledger of agent sessions, the files they touched, and where those changes landed in git"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = ['nbdev>=2.4.6', 'ipykernel>=6.29']
